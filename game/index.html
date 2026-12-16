@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Paper Koi &amp; Neon Rain — a twin-panel spot-the-difference hunt through six procedural paintings. Click either panel, beat the lanterns.">
+<title>Paper Koi &amp; Neon Rain — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="topbar">
+    <div id="brand">
+      <h1>Paper Koi <span>&amp;</span> Neon Rain</h1>
+      <p id="tagline">Two paintings, one rainy night. Spot every difference before the lanterns dim.</p>
+    </div>
+    <div id="counter" aria-live="polite">
+      <strong id="counter-main">0 of 7 found</strong>
+      <span id="counter-sub">7 remain</span>
+    </div>
+  </header>
+
+  <section id="hud">
+    <div class="hud-chip" id="scene-chip">Scene 1 · Lantern Canal</div>
+    <div class="hud-chip">Score <strong id="score">0</strong></div>
+    <div class="hud-chip">Streak <strong id="streak">×0</strong></div>
+    <div class="hud-chip">Accuracy <strong id="accuracy">—</strong></div>
+    <div id="timer-wrap" title="Time left">
+      <div id="timer-bar"></div>
+      <span id="timer-text">1:30</span>
+    </div>
+    <button id="hint-btn" type="button">Hint (<span id="hints-left">3</span>)</button>
+    <button id="sound-btn" type="button" aria-pressed="true">Sound on</button>
+  </section>
+
+  <section id="panels">
+    <figure class="panel" id="panel-left-wrap">
+      <canvas id="panel-left" width="560" height="420" tabindex="0"
+        aria-label="Original painting. Click a difference, or move the cursor with arrow keys and press Enter."></canvas>
+      <figcaption>Original</figcaption>
+    </figure>
+    <div id="versus" aria-hidden="true">≠</div>
+    <figure class="panel" id="panel-right-wrap">
+      <canvas id="panel-right" width="560" height="420" tabindex="0"
+        aria-label="Changed painting. Click a difference, or move the cursor with arrow keys and press Enter."></canvas>
+      <figcaption>Changed</figcaption>
+    </figure>
+    <div id="complete-card" hidden>
+      <h2 id="complete-title">Scene complete!</h2>
+      <div id="complete-stars" aria-label="Stars earned">★★★</div>
+      <p id="complete-stats"></p>
+      <button id="next-btn" type="button">Next scene →</button>
+    </div>
+    <div id="toast" hidden></div>
+  </section>
+
+  <nav id="scene-select" aria-label="Choose a scene"></nav>
+
+  <footer id="help">
+    <span><b>Click</b> either painting to mark a difference</span>
+    <span><b>←↑↓→</b> move cursor · <b>Tab</b> switch panel · <b>Enter</b> guess</span>
+    <span><b>H</b> hint (−40 pts) · wrong clicks cost 5 seconds</span>
+  </footer>
+</main>
+<script src="src/scenes.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
